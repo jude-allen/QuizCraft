@@ -1,85 +1,98 @@
 
 import random
+from datetime import date
+
+from storage import load_decks, load_progress, save_progress
 
 
-def load_questions(path):
-    questions = []
-    with open(path, "r") as file:
-        for line in file:
-            line = line.strip()
-            if not line:
-                continue
-            if "|" not in line:
-                print(f"Warning: Skipping invalid line: {line}")
-                continue
+class QuizSession:
+    def __init__(self, deck):
+        self.deck = deck
 
-            q, a = (part.strip() for part in line.split("|", 1))
-            if q and a:
-                questions.append({"question": q, "answer": a})
+    def run(self):
+        questions = self.deck.questions.copy()
+        random.shuffle(questions)
 
-    return questions
+        score = 0
 
+        for q in questions:
+            print(f"\n{q.text}")
 
-def ask_question(q):
-    print(f"\n{q['question']}")
-    answer = input("Your answer: ").strip().lower()
+            if q.choices:
+                for i, choice in enumerate(q.choices):
+                    print(f"{chr(65 + i)}) {choice}")
+                answer = input("Your answer: ").strip().upper()
+            else:
+                answer = input("Your answer: ").strip()
 
-    if answer == q["answer"].strip().lower():
-        print("Correct! ✓")
-        return True
+            if q.check(answer):
+                print("Correct! ✓")
+                score += 1
+            else:
+                print(f"Wrong! Correct answer: {q.answer}")
 
-    print(f"Wrong! Correct answer: {q['answer']}")
-    return False
-
-
-def start_quiz():
-    questions = load_questions("questions.txt")
-
-    if not questions:
-        print("No questions available!")
-        return
-
-    random.shuffle(questions)
-
-    try:
-        total = int(input(f"\nHow many questions? (1-{len(questions)}): "))
-        if not 1 <= total <= len(questions):
-            print("Invalid question count!")
-            return
-    except ValueError:
-        print("Enter a valid number!")
-        return
-
-    wrong = []
-    score = 0
-
-    for q in questions[:total]:
-        if ask_question(q):
-            score += 1
-        else:
-            wrong.append(q)
-
-    print("\n========== RESULTS ==========")
-    print(f"Score: {score}/{total}")
-    print(f"Percentage: {score / total * 100:.2f}%")
-
-    if wrong:
-        print("\n========== WRONG ANSWERS ==========")
-        for q in wrong:
-            print(f"Question: {q['question']}")
-            print(f"Correct Answer: {q['answer']}")
-    else:
-        print("\nPerfect score! All answers are correct!")
+        return {
+            "deck": self.deck.name,
+            "score": score,
+            "total": len(questions),
+            "date": str(date.today())
+        }
 
 
 def main():
-    while True:
-        start_quiz()
-        choice = input("\nPlay again? (y/n): ").strip().lower()
+    name = input("Enter your name: ").strip()
+    decks = load_decks()
+    progress = load_progress()
 
-        if choice != "y":
+    while True:
+        print("\n========== QUIZCRAFT ==========")
+        print("1. Choose a deck")
+        print("2. View stats")
+        print("3. Quit")
+
+        choice = input("Choose an option: ")
+
+        if choice == "1":
+            for i, deck in enumerate(decks, 1):
+                print(f"{i}. {deck.name}")
+
+            try:
+                selected = int(input("Choose a deck: "))
+                deck = decks[selected - 1]
+                if selected < 1 or selected > len(decks):
+                    raise IndexError
+            except (ValueError, IndexError):
+                print("Invalid deck!")
+                continue
+
+            result = QuizSession(deck).run()
+
+            print(f"\nScore: {result['score']}/{result['total']}")
+
+            progress.setdefault(name, []).append(result)
+            save_progress(progress)
+
+        elif choice == "2":
+            print(f"\n========== {name}'S STATS ==========")
+
+            for deck in decks:
+                results = [
+                    r for r in progress.get(name, [])
+                    if r["deck"] == deck.name
+                ]
+
+                if results:
+                    best = max(r["score"] for r in results)
+                    print(f"{deck.name}: {len(results)} attempts | Best: {best}/{results[0]['total']}")
+                else:
+                    print(f"{deck.name}: No attempts yet")
+
+        elif choice == "3":
             print("Thanks for playing QuizCraft!")
             break
+
+        else:
+            print("Invalid option!")
 
 
 if __name__ == "__main__":

@@ -1,47 +1,41 @@
-# QuizCraft – Terminal Quiz Game
 
-A beginner-friendly Python terminal quiz that loads questions from a text file, checks answers, and displays the final score.
+# QuizCraft 2.0
+
+A Python-based terminal quiz application with multiple decks, multiple-choice questions, and saved player progress.
 
 ## Features
-- Loads questions from `questions.txt`
-- Randomizes question order
-- Allows users to choose the number of questions
-- Checks answers regardless of capitalization or extra spaces
-- Displays score and percentage
-- Reviews incorrect answers
-- Supports replaying the quiz
-- Skips blank and malformed lines
+- Multiple quiz decks (Python and DBMS)
+- Typed and multiple-choice questions
+- Randomized questions
+- Player-specific progress tracking
+- JSON-based score storage
+- Attempts and best-score statistics
 
 ## Project Structure
-```text
-QuizCraft/
-├── main.py
-├── questions.txt
-└── README.md
-```
+- main.py - Main menu and quiz session
+- models.py - Question and Deck classes
+- storage.py - JSON file handling
+- decks.json - Quiz questions
+- progress.json - Saved player results
 
 ## Requirements
-- Python 3
-- No external libraries required
+- Python 3.x
 
 ## How to Run
 
-1. Clone or download this repository.
-2. Open the project folder in VS Code.
-3. Open the integrated terminal.
-4. Run:
+1. Clone the repository.
+2. Open the project folder.
+3. Run:
 
-```bash
-python main.py
-```
+   python main.py
 
 ## Concepts Practised
-- File handling
+- Python OOP
+- Classes and objects
+- JSON file handling
 - Lists and dictionaries
-- Functions
-- Loops and conditions
-- String handling
-- Randomization
+- File handling
+- Modules and imports
 
 ## Author
 Jude Allen
