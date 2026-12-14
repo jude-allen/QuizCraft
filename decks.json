@@ -1,79 +1,160 @@
-
 {
-  "Python": [
-    {
-      "text": "What is the extension of a Python file?",
-      "answer": ".py"
-    },
-    {
-      "text": "Which keyword defines a function?",
-      "answer": "def",
-      "choices": ["func", "def", "function", "define"]
-    },
-    {
-      "text": "Which function displays output?",
-      "answer": "print",
-      "choices": ["input", "print", "display", "output"]
-    },
-    {
-      "text": "Which data type stores True or False?",
-      "answer": "bool"
-    },
-    {
-      "text": "Which symbol is used for comments?",
-      "answer": "#"
-    },
-    {
-      "text": "Which keyword is used to loop through a sequence?",
-      "answer": "for"
-    },
-    {
-      "text": "Which function reads user input?",
-      "answer": "input",
-      "choices": ["read", "scan", "input", "get"]
-    },
-    {
-      "text": "Which data structure stores key-value pairs?",
-      "answer": "dictionary"
-    },
-    {
-      "text": "Which keyword stops a loop?",
-      "answer": "break"
-    },
-    {
-      "text": "Which module provides shuffle functionality?",
-      "answer": "random"
-    }
-  ],
-  "DBMS": [
-    {
-      "text": "What does DBMS stand for?",
-      "answer": "Database Management System",
-      "choices": [
-        "Database Management System",
-        "Data Backup Management Software",
-        "Digital Base Management System",
-        "Database Monitoring Service"
-      ]
-    },
-    {
-      "text": "Which language is used to query relational databases?",
-      "answer": "SQL",
-      "choices": ["HTML", "SQL", "Python", "CSS"]
-    },
-    {
-      "text": "What does SQL stand for?",
-      "answer": "Structured Query Language"
-    },
-    {
-      "text": "Which key uniquely identifies a record?",
-      "answer": "Primary Key",
-      "choices": ["Foreign Key", "Primary Key", "Candidate Key", "Composite Key"]
-    },
-    {
-      "text": "Which command retrieves data from a table?",
-      "answer": "SELECT",
-      "choices": ["INSERT", "UPDATE", "SELECT", "DELETE"]
-    }
-  ]
+    "Python": [
+        {
+            "text": "What is the extension of a Python file?",
+            "answer": ".py"
+        },
+        {
+            "text": "Which keyword defines a function?",
+            "answer": "def",
+            "choices": [
+                "func",
+                "def",
+                "function",
+                "define"
+            ]
+        },
+        {
+            "text": "Which function displays output?",
+            "answer": "print",
+            "choices": [
+                "input",
+                "print",
+                "display",
+                "output"
+            ]
+        },
+        {
+            "text": "Which data type stores True or False?",
+            "answer": "bool"
+        },
+        {
+            "text": "Which symbol is used for comments?",
+            "answer": "#"
+        },
+        {
+            "text": "Which keyword is used to loop through a sequence?",
+            "answer": "for"
+        },
+        {
+            "text": "Which function reads user input?",
+            "answer": "input",
+            "choices": [
+                "read",
+                "scan",
+                "input",
+                "get"
+            ]
+        },
+        {
+            "text": "Which data structure stores key-value pairs?",
+            "answer": "dictionary"
+        },
+        {
+            "text": "Which keyword stops a loop?",
+            "answer": "break"
+        },
+        {
+            "text": "Which module provides shuffle functionality?",
+            "answer": "random"
+        }
+    ],
+    "DBMS": [
+        {
+            "text": "What does DBMS stand for?",
+            "answer": "Database Management System",
+            "choices": [
+                "Database Management System",
+                "Data Backup Management Software",
+                "Digital Base Management System",
+                "Database Monitoring Service"
+            ]
+        },
+        {
+            "text": "Which language is used to query relational databases?",
+            "answer": "SQL",
+            "choices": [
+                "HTML",
+                "SQL",
+                "Python",
+                "CSS"
+            ]
+        },
+        {
+            "text": "What does SQL stand for?",
+            "answer": "Structured Query Language"
+        },
+        {
+            "text": "Which key uniquely identifies a record?",
+            "answer": "Primary Key",
+            "choices": [
+                "Foreign Key",
+                "Primary Key",
+                "Candidate Key",
+                "Composite Key"
+            ]
+        },
+        {
+            "text": "Which command retrieves data from a table?",
+            "answer": "SELECT",
+            "choices": [
+                "INSERT",
+                "UPDATE",
+                "SELECT",
+                "DELETE"
+            ]
+        }
+    ],
+    "gk": [
+        {
+            "text": "Which UK country features a dragon on their flag?",
+            "answer": "Wales",
+            "choices": [
+                "England",
+                "Scotland",
+                "North Ireland",
+                "Wales"
+            ]
+        },
+        {
+            "text": "What is the name of the 4-armed Chaos Witch from the 2016 video game \"Battleborn\"?",
+            "answer": "Orendi",
+            "choices": [
+                "Oranda",
+                "Orendi",
+                "Randy",
+                "Orendoo"
+            ]
+        },
+        {
+            "text": "What are Sans and Papyrus named after in \"Undertale\"?",
+            "answer": "Fonts",
+            "choices": [
+                "Ancient writing paper",
+                "Companies",
+                "Fonts",
+                "Plants"
+            ]
+        },
+        {
+            "text": "What national team won the first UEFA Nations League?",
+            "answer": "Portugal",
+            "choices": [
+                "England",
+                "Netherlands",
+                "Switzerland",
+                "Portugal"
+            ]
+        },
+        {
+            "text": "According to legend, the ancient Greeks constructed a huge wooden model of which animal to gain entrance to Troy?",
+            "answer": "Horse",
+            "choices": [
+                "Wolf",
+                "Goat",
+                "Elephant",
+                "Horse"
+            ]
+        }
+    ]
 }

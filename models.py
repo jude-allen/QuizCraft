@@ -8,7 +8,8 @@ class Question:
     def check(self, answer):
         if self.choices:
             answer = answer.strip().upper()
-            if answer in "ABCD"[:len(self.choices)]:
+
+            if answer and answer in "ABCD"[:len(self.choices)]:
                 answer = self.choices[ord(answer) - ord("A")]
 
         return answer.strip().lower() == self.answer.strip().lower()

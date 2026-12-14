@@ -24,3 +24,20 @@ def load_progress(path="progress.json"):
 def save_progress(progress, path="progress.json"):
     with open(path, "w") as file:
         json.dump(progress, file, indent=4)
+
+
+def save_deck(name, questions, path="decks.json"):
+    with open(path, "r") as file:
+        decks = json.load(file)
+
+    decks[name] = [
+        {
+            "text": q.text,
+            "answer": q.answer,
+            "choices": q.choices
+        }
+        for q in questions
+    ]
+
+    with open(path, "w") as file:
+        json.dump(decks, file, indent=4)
