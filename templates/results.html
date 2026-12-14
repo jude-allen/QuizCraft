@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+
+{% block title %}Results - QuizCraft{% endblock %}
+
+{% block content %}
+<h1>Quiz Completed!</h1>
+
+<div>
+    <h2>Your Score</h2>
+    <h1>{{ result.score }} / {{ result.total }}</h1>
+</div>
+
+<h2>Answer Review</h2>
+
+{% if mistakes %}
+    {% for mistake in mistakes %}
+        <div>
+            <p><strong>{{ mistake.question }}</strong></p>
+            <p>Correct answer: {{ mistake.answer }}</p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Perfect score! All answers were correct!</p>
+{% endif %}
+
+<a href="{{ url_for('home') }}">Back to Home</a>
+{% endblock %}

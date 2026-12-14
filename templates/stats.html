@@ -1,0 +1,29 @@
+
+{% extends "base.html" %}
+
+{% block title %}Statistics - QuizCraft{% endblock %}
+
+{% block content %}
+<h1>Quiz Statistics</h1>
+
+{% if progress %}
+    {% for player, results in progress.items() %}
+        <h2>{{ player }}</h2>
+
+        {% for deck in results|map(attribute='deck')|unique %}
+            {% set attempts = results|selectattr('deck', 'equalto', deck)|list %}
+            {% set best = attempts|max(attribute='score') %}
+
+            <div>
+                <h3>{{ deck }}</h3>
+                <p>Attempts: {{ attempts|length }}</p>
+                <p>Best Score: {{ best.score }} / {{ best.total }}</p>
+            </div>
+        {% endfor %}
+    {% endfor %}
+{% else %}
+    <p>No quiz results yet.</p>
+{% endif %}
+
+<a href="{{ url_for('home') }}">Back to Home</a>
+{% endblock %}

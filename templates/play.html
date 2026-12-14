@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+
+{% block title %}Play Quiz - QuizCraft{% endblock %}
+
+{% block content %}
+<h1>QuizCraft</h1>
+<p>Question {{ current }} of {{ total }}</p>
+
+<div>
+    <h2>{{ question.text }}</h2>
+
+    <form method="POST">
+        <input type="hidden" name="question_index"
+               value="{{ question_index }}">
+
+        {% if question.choices %}
+            {% for choice in question.choices %}
+                <p>
+                    <label>
+                        <input type="radio" name="answer"
+                               value="{{ 'ABCD'[loop.index0] }}" required>
+                        {{ 'ABCD'[loop.index0] }}) {{ choice }}
+                    </label>
+                </p>
+            {% endfor %}
+        {% else %}
+            <input type="text" name="answer" required>
+        {% endif %}
+
+        <button type="submit">Submit Answer</button>
+    </form>
+</div>
+
+<a href="{{ url_for('home') }}">Home</a>
+{% endblock %}
